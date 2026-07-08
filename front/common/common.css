@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 64px;
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #f3f4f6;
+  border-bottom: 1px solid #222;
+}
+
+.site-title-button {
+  border: none;
+  background-color: transparent;
+
+  font-size: 24px;
+  font-weight: 400;
+  color: #111;
+
+  cursor: pointer;
+}
+
+.site-title-button:hover {
+  color: #111;
+}
+
+.header-back-button {
+  position: absolute;
+  left: calc(50% - 260px);
+
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  background-color: transparent;
+
+  font-size: 28px;
+  line-height: 36px;
+  color: #111;
+
+  cursor: pointer;
+}
+
+.profile-button {
+  position: absolute;
+  right: calc(50% - 260px);
+
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  background-color: transparent;
+
+  cursor: pointer;
+}
+
+.profile-image {
+  display: block;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+  background-color: #d9d9d9;
+}
+
+.profile-button:hover .profile-image {
+  background-color: #e9e9e9;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 52px;
+  right: calc(50% - 260px);
+
+  display: none;
+
+  width: 120px;
+  padding: 8px 0;
+
+  background-color: #d9d9d9;
+  text-align: center;
+}
+
+.profile-menu.is-open {
+  display: block;
+}
+
+.profile-menu button {
+  width: 100%;
+  height: 36px;
+
+  border: none;
+  background-color: transparent;
+
+  font-size: 13px;
+  color: #111;
+
+  cursor: pointer;
+}
+
+.profile-menu button:hover {
+  background-color: #cfcfcf;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>게시글 작성</title>
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="./writePost.css">
+</head>
+<body data-header-profile="true" data-header-back="true">
+  <main class="write-container">
+    <form class="write-form" id="postForm">
+      <h2 id="pageTitle">게시글 작성</h2>
+
+      <div class="form-group title-group">
+        <label for="title">제목*</label>
+        <input
+          id="title"
+          type="text"
+          maxlength="26"
+          placeholder="제목을 입력해주세요. (최대 26글자)"
+        >
+      </div>
+
+      <div class="form-group content-group">
+        <label for="content">내용*</label>
+        <textarea
+          id="content"
+          placeholder="내용을 입력해주세요."
+        ></textarea>
+        <p class="helper-text" id="contentHelper">* helper text</p>
+      </div>
+
+      <div class="form-group image-group">
+        <label for="attachFile">이미지</label>
+
+        <div class="file-row">
+            <input id="attachFile" type="file" accept="image/*">
+            <span id="attachFileName">파일을 선택해주세요.</span>
+        </div>
+
+        <p class="helper-text" id="attachHelper"></p>
+    </div>
+
+      <button type="submit" class="submit-button" id="submitButton">
+        완료
+      </button>
+    </form>
+  </main>
+  <script src="../common/apiClient.js"></script>
+  <script src="../common/common.js"></script>
+  <script src="./writePost.js"></script>
+</body>
+</html>

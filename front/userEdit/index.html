@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원정보수정</title>
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="./userEdit.css">
+</head>
+<body data-header-profile="true">
+  <main class="user-edit-container">
+    <form class="user-edit-form" id="userEditForm">
+      <h2>회원정보수정</h2>
+
+      <div class="profile-edit-area">
+        <label>프로필 사진*</label>
+        <button type="button" class="profile-edit-button">
+          <span>변경</span>
+        </button>
+      </div>
+
+      <div class="input-group">
+        <label>이메일</label>
+        <p id="emailText"></p>
+      </div>
+
+      <div class="input-group">
+        <label for="nickname">닉네임</label>
+        <input id="nickname" type="text">
+        <p class="helper-text" id="nicknameHelper">* helper text</p>
+      </div>
+
+      <button type="submit" class="submit-button">수정하기</button>
+
+      <button type="button" class="delete-user-button" id="deleteUserButton">
+        회원 탈퇴
+      </button>
+
+        <p class="toast-message is-hidden" id="toastMessage">수정완료</p>
+    </form>
+  </main>
+
+  <script src="../common/apiClient.js"></script>
+  <script src="../common/common.js"></script>
+  <script src="./userEdit.js"></script>
+</body>
+</html>
