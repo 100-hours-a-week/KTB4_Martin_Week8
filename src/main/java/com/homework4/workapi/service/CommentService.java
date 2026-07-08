@@ -6,10 +6,10 @@ import com.homework4.workapi.entity.Comment;
 import com.homework4.workapi.entity.Post;
 import com.homework4.workapi.entity.User;
 import com.homework4.workapi.repository.CommentRepository;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -17,14 +17,12 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class CommentService {
-    @Autowired
-    private CommentRepository commentRepository;
-    @Autowired
-    private PostService postService;
-    @Autowired
-    private UserService userService;
+    private final CommentRepository commentRepository;
+    private final PostService postService;
+    private final UserService userService;
 
     @Transactional
     public CommentResponse addComment(CommentRequest commentRequest, Long postId, Long userId) {
@@ -40,7 +38,7 @@ public class CommentService {
     public List<CommentResponse> getComments(Long postId) {
         postService.findPostById(postId);
 
-        List<Comment> comments = commentRepository.findByPost_Id(postId);
+        List<Comment> comments = commentRepository.findByPostIdWithUser(postId);
         List<CommentResponse> responses = new ArrayList<>();
 
         for (Comment comment : comments) {

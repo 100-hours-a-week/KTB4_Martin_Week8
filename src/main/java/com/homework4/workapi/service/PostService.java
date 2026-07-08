@@ -1,5 +1,6 @@
 package com.homework4.workapi.service;
 
+import com.homework4.workapi.dto.PostLikeResponse;
 import com.homework4.workapi.dto.PostRequest;
 import com.homework4.workapi.dto.PostResponse;
 import com.homework4.workapi.dto.UpdatePostRequest;
@@ -9,7 +10,7 @@ import com.homework4.workapi.entity.User;
 import com.homework4.workapi.repository.CommentRepository;
 import com.homework4.workapi.repository.PostLikeRepository;
 import com.homework4.workapi.repository.PostRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,16 +20,13 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class PostService {
-    @Autowired
-    private PostRepository postRepository;
-    @Autowired
-    private UserService userService;
-    @Autowired
-    private PostLikeRepository postLikeRepository;
-    @Autowired
-    private CommentRepository commentRepository;
+    private final PostRepository postRepository;
+    private final UserService userService;
+    private final PostLikeRepository postLikeRepository;
+    private final CommentRepository commentRepository;
 
     @Transactional
     public PostResponse addPost(Long userId, PostRequest postRequest) {
@@ -39,7 +37,7 @@ public class PostService {
     }
 
     public List<PostResponse> getPosts() {
-        List<Post> posts = postRepository.findAll();
+        List<Post> posts = postRepository.findAllWithUserAndAttaches();
 
         return posts.stream()
                 .map(post -> {
@@ -85,7 +83,7 @@ public class PostService {
     }
 
     @Transactional
-    public PostResponse likePost(Long postId, Long userId) {
+    public PostLikeResponse likePost(Long postId, Long userId) {
         Post post = findPostById(postId);
         User user = userService.findUserById(userId);
         Optional<PostLike> optionalPostLike =
@@ -96,12 +94,11 @@ public class PostService {
             postLikeRepository.save(postLike);
             post.likeIncrease();
         }
-        int commentCount = commentRepository.countByPost_Id(postId);
-        return new PostResponse(post, commentCount, true);
+        return new PostLikeResponse(post.getLikeCount(), true);
     }
 
     @Transactional
-    public PostResponse unlikePost(Long postId, Long userId) {
+    public PostLikeResponse unlikePost(Long postId, Long userId) {
         Post post = findPostById(postId);
         userService.findUserById(userId);
 
@@ -113,8 +110,7 @@ public class PostService {
             postLikeRepository.delete(postLike);
             post.likeDecrease();
         }
-        int commentCount = commentRepository.countByPost_Id(postId);
-        return new PostResponse(post, commentCount, false);
+        return new PostLikeResponse(post.getLikeCount(), false);
     }
 
     public Post findPostById(Long postId) {

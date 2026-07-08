@@ -5,12 +5,12 @@ import com.homework4.workapi.dto.AttachResponse;
 import com.homework4.workapi.dto.CommonResponse;
 import com.homework4.workapi.service.AttachService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = {"http://127.0.0.1:5500", "http://localhost:5500"})
 public class AttachController {
     @Autowired
     private AttachService attachService;
@@ -18,7 +18,7 @@ public class AttachController {
     @PostMapping("/posts/{postId}/attachments")
     public CommonResponse<AttachResponse> addAttach(
             @PathVariable Long postId,
-            @RequestParam Long userId,
+            @AuthenticationPrincipal Long userId,
             @RequestBody AttachRequest attachRequest) {
         AttachResponse attachResponse = attachService.addAttach(postId, userId, attachRequest);
         return new CommonResponse<>("첨부파일이 등록되었습니다.", attachResponse);
@@ -35,7 +35,7 @@ public class AttachController {
     @DeleteMapping("/attachments/{attachId}")
     public CommonResponse<AttachResponse> deleteAttach(
             @PathVariable Long attachId,
-            @RequestParam Long userId
+            @AuthenticationPrincipal Long userId
     ) {
         AttachResponse attachResponse = attachService.deleteAttach(attachId, userId);
         return new CommonResponse<>("첨부파일이 삭제되었습니다.", attachResponse);

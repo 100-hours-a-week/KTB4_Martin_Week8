@@ -1,8 +1,10 @@
 package com.homework4.workapi.dto;
 
-import lombok.Getter;
 import com.homework4.workapi.entity.Comment;
+import lombok.Getter;
+
 import java.time.LocalDateTime;
+
 @Getter
 public class CommentResponse {
     private Long id;

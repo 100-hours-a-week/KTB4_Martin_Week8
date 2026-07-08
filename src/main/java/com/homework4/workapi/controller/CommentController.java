@@ -6,13 +6,13 @@ import com.homework4.workapi.dto.CommonResponse;
 import com.homework4.workapi.service.CommentService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/posts/{postId}/comments")
-@CrossOrigin(origins = {"http://127.0.0.1:5500", "http://localhost:5500"})
 public class CommentController {
     @Autowired
     private CommentService commentService;
@@ -20,7 +20,7 @@ public class CommentController {
     @PostMapping
     public CommonResponse<CommentResponse> addComment(
             @PathVariable Long postId,
-            @RequestParam Long userId,
+            @AuthenticationPrincipal Long userId,
             @Valid @RequestBody CommentRequest commentRequest
     ) {
         CommentResponse commentResponse = commentService.addComment(commentRequest, postId, userId);
@@ -34,14 +34,14 @@ public class CommentController {
     @GetMapping
     public CommonResponse<List<CommentResponse>> getComments(@PathVariable Long postId) {
         List<CommentResponse> comments = commentService.getComments(postId);
-        return new CommonResponse<>(null,comments);
+        return new CommonResponse<>(null, comments);
     }
 
     @PutMapping("/{commentId}")
     public CommonResponse<CommentResponse> updateComment(
             @PathVariable Long postId,
             @PathVariable Long commentId,
-            @RequestParam Long userId,
+            @AuthenticationPrincipal Long userId,
             @Valid @RequestBody CommentRequest commentRequest
     ) {
         CommentResponse commentResponse = commentService.updateComment(commentId, commentRequest, postId, userId);
@@ -52,7 +52,7 @@ public class CommentController {
     public CommonResponse<Void> deleteComment(
             @PathVariable Long postId,
             @PathVariable Long commentId,
-            @RequestParam Long userId
+            @AuthenticationPrincipal Long userId
     ) {
         commentService.deleteComment(postId, commentId, userId);
         return new CommonResponse<>("댓글을 삭제 했습니다.", null);

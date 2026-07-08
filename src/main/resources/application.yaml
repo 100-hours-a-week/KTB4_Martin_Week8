@@ -8,6 +8,10 @@ spring:
     username: sa
     password:
 
+
+  profiles:
+    active: development
+
   h2:
     console:
       enabled: true
@@ -18,3 +22,8 @@ spring:
       ddl-auto: create-drop
     show-sql: true
     open-in-view: false
+
+jwt:
+  secret: 3W8i2bTUFAf+rQtb6SV01OHnNEpqlntH/wfO770lw/gm3n2onNxHNNtbik6mNux7aNlMD0jsZHzdE2mYZe8vlA==
+  access-token-exp-seconds: 300 #토큰 만료 시간
+  refresh-token-exp-seconds: 12096000 #리프레스 토큰 만료 시간, 재발급 주기

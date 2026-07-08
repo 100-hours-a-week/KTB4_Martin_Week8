@@ -1,13 +1,15 @@
 package com.homework4.workapi.dto;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@RequiredArgsConstructor
 @Getter
 public class CommonResponse<T> {
-    private String message;
-    private T data;
-    public CommonResponse(String message, T data){
-        this.message = message;
-        this.data = data;
+    private final String message;
+    private final T data;
+    public static <T> CommonResponse<T> of(String message, T data) {
+        return new CommonResponse<>(message, data);
     }
+
 }

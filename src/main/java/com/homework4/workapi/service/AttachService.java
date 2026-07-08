@@ -5,10 +5,10 @@ import com.homework4.workapi.dto.AttachResponse;
 import com.homework4.workapi.entity.Attach;
 import com.homework4.workapi.entity.Post;
 import com.homework4.workapi.repository.AttachRepository;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -16,13 +16,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AttachService {
-    @Autowired
-    private AttachRepository attachRepository;
-
-    @Autowired
-    private PostService postService;
+    private final AttachRepository attachRepository;
+    private final PostService postService;
 
     @Transactional
     public AttachResponse addAttach(Long postId, Long userId, AttachRequest attachRequest) {

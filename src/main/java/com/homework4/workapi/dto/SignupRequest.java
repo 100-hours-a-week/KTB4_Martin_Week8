@@ -2,8 +2,13 @@ package com.homework4.workapi.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-
+import lombok.NoArgsConstructor;
+@AllArgsConstructor
+@NoArgsConstructor
 @Getter
 public class SignupRequest {
     @NotBlank(message = "사용자 이름은 필수 입니다.")
@@ -13,6 +18,12 @@ public class SignupRequest {
     @Email(message = "올바른 이메일 형식이 아닙니다.")
     private String email;
 
-    @NotBlank(message = "비밀번호는 필수 입니다.")
+    @NotBlank(message = "REQUIRED")
+    @Size(min = 8, message = "TOO_SHORT") // 길이가 8 미만
+    @Size(max = 20, message = "TOO_LONG") // 길이가 20 초과
+    @Pattern(
+            regexp = "^(?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}$",
+            message = "INVALID_FORMAT"
+    ) // 영문, 숫자, 특수문자를 최소 1개씩 포함해야 함
     private String password;
 }
